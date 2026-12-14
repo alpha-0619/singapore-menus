@@ -1,0 +1,19 @@
+# Menu Check
+
+> Singapore restaurant menus with prices in SGD. Every page states where the menu came from (the restaurant's own website, PDF, e-menu, or a menu photographed in the restaurant) and the date it was checked.
+
+## Data and search
+
+- [menus.json](https://alpha-0619.github.io/singapore-menus/menus.json): every dish and set-menu line with its price (SGD), the menu's source URL and the date we checked it, one JSON file for all restaurants.
+- [Search](https://alpha-0619.github.io/singapore-menus/search/?q=duck&max=120): find restaurants by dish or ingredient (French or English) and price; URL parameters q (words), city and max (highest price).
+
+## Restaurants
+
+- [Cloudstreet](https://alpha-0619.github.io/singapore-menus/cloudstreet/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Labyrinth](https://alpha-0619.github.io/singapore-menus/labyrinth/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Meta](https://alpha-0619.github.io/singapore-menus/meta/): Singapore; menu source restaurant published, checked 2026-12-13
+- [NAE:UM](https://alpha-0619.github.io/singapore-menus/naeum/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Saint Pierre](https://alpha-0619.github.io/singapore-menus/saint-pierre/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Sushi Sakuta](https://alpha-0619.github.io/singapore-menus/sakuta/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Thevar](https://alpha-0619.github.io/singapore-menus/thevar/): Singapore; menu source restaurant published, checked 2026-12-13
+- [Zén](https://alpha-0619.github.io/singapore-menus/zen/): Singapore; menu source restaurant published, checked 2026-12-13

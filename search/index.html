@@ -11,14 +11,17 @@ label.q{grid-column:1/-1}
 input,select{font:inherit;padding:8px;border:1px solid #bbb;border-radius:6px;min-width:0;width:100%;box-sizing:border-box}
 .hint{color:#555;font-size:.9em;overflow-wrap:anywhere}
 .hint a{margin-right:10px;white-space:nowrap;display:inline-block}
-td:first-child{overflow-wrap:anywhere}
 .r{border-top:1px solid #ddd;padding:10px 0}
 .r h2{font-size:1.05em;margin:0}
 .meta{font-size:.85em;color:#555}
 .closed{font-size:.85em;color:#8a2b00}
-table{width:100%;border-collapse:collapse;margin-top:4px}
-td{padding:4px;border-bottom:1px solid #eee;vertical-align:top}
-td:last-child{text-align:right;white-space:nowrap}
+/* dish | price: the price cell is as wide as its text up to 45%, then wraps; the dish name gets the rest */
+table,tbody{display:block}
+table{margin-top:4px}
+tr{display:flex}
+td{padding:4px;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+td:first-child{flex:1;min-width:0}
+td:last-child{flex:none;max-width:45%;box-sizing:border-box;text-align:right}
 small{color:#555}
 mark{background:#fff3a8}
 #count{font-weight:600}
@@ -73,7 +76,7 @@ const priceOf = it => it.prices ? Math.min(...it.prices) : (it.in_menu && it.in_
 const withCur = s => /€|eur/i.test(String(s)) ? esc(s) : esc(s) + " " + CUR;
 function priceText(it) {
   if (it.prices) return withCur(it.price_as_printed || it.prices[0]) + (it.extra ? " <small>(extra)</small>" : "") + (it.set_menu ? "<br><small>set menu</small>" : "");
-  if (it.in_menu) return "in «" + esc(it.in_menu.name) + "»" + (it.in_menu.prices ? " · " + withCur(it.in_menu.price_as_printed || it.in_menu.prices[0]) : "");
+  if (it.in_menu) return "<small>in «" + esc(it.in_menu.name) + "»</small>" + (it.in_menu.prices ? "<br>" + withCur(it.in_menu.price_as_printed || it.in_menu.prices[0]) : "");
   return "";
 }
 

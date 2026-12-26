@@ -30,19 +30,19 @@ mark{background:#fff3a8}
 <h1>Search menus by dish and price</h1>
 <p class="hint">Singapore restaurant menus with prices in SGD, from each restaurant&#x27;s own website. Every page says where the menu came from and when it was checked. Prices are as published by each restaurant, with the date we checked. Always confirm with the restaurant before you go.</p>
 <form id="f" onsubmit="return false">
-<label class="q">Dish, ingredient or restaurant (French or English)
-<input id="q" name="q" type="search" placeholder="e.g. duck, truffle, lunch, vegetarian" autocomplete="off"></label>
+<label class="q">Dish, ingredient or restaurant
+<input id="q" name="q" type="search" placeholder="e.g. lunch, omakase, truffle, vegetarian" autocomplete="off"></label>
 <label>City<select id="city" name="city"><option value="">All cities</option></select></label>
 <label>Max price (SGD)<input id="max" name="max" type="number" min="0" step="1" inputmode="numeric" placeholder="any"></label>
 </form>
-<p class="hint">Try: <a href="?q=duck">duck</a><a href="?q=lunch&amp;max=60">lunch under 60</a><a href="?q=truffle&amp;city=Paris">truffle in Paris</a><a href="?q=vegetarian">vegetarian</a></p>
+<p class="hint">Try: <a href="?q=lunch">lunch</a><a href="?q=lunch&amp;max=200">lunch under 200</a><a href="?q=omakase">omakase</a><a href="?q=vegetarian">vegetarian</a></p>
 <p id="count" aria-live="polite">Loading menus…</p>
 <div id="out"></div>
 <noscript><p>This search needs JavaScript. The full data is at <a href="../menus.json">menus.json</a>.</p></noscript>
 <script>
 "use strict";
 const CUR = "SGD";
-const fold = s => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
+const fold = s => (s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase()
   .replace(/œ/g, "oe").replace(/æ/g, "ae").replace(/[’'`´]/g, " ");
 // English words people type -> French words printed on the menus (matched as substrings after fold)
 const SYN = {
@@ -73,7 +73,7 @@ function parseTerms(q) {
 }
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const priceOf = it => it.prices ? Math.min(...it.prices) : (it.in_menu && it.in_menu.prices ? Math.min(...it.in_menu.prices) : null);
-const withCur = s => /€|eur/i.test(String(s)) ? esc(s) : esc(s) + " " + CUR;
+const withCur = s => /sgd|\$/i.test(String(s)) ? esc(s) : esc(s) + " " + CUR;
 function priceText(it) {
   if (it.prices) return withCur(it.price_as_printed || it.prices[0]) + (it.extra ? " <small>(extra)</small>" : "") + (it.set_menu ? "<br><small>set menu</small>" : "");
   if (it.in_menu) return "<small>in «" + esc(it.in_menu.name) + "»</small>" + (it.in_menu.prices ? "<br>" + withCur(it.in_menu.price_as_printed || it.in_menu.prices[0]) : "");
